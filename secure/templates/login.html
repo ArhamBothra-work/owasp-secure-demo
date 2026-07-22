@@ -1,0 +1,53 @@
+{% extends "base.html" %}
+
+{% block title %}Login{% endblock %}
+
+{% block content %}
+    <div class="row justify-content-center" style="min-height: calc(100vh - 200px); display: flex; align-items: center;">
+        <div class="col-md-5">
+            <div class="card shadow-lg border-0">
+                <div class="card-body p-5">
+                    <div class="text-center mb-4">
+                        <h1 style="font-size: 2.5rem; margin-bottom: 0.5rem;">🔐</h1>
+                        <h2 class="h3 mb-3" style="color: #0056b3;">Employee Portal Login</h2>
+                        <p class="text-muted mb-4">Secure access to your account</p>
+                    </div>
+
+                    {% if error_message %}
+                        <div class="alert alert-danger alert-dismissible fade show" role="alert">
+                            <strong>Login Failed</strong><br>
+                            {{ error_message }}
+                            <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+                        </div>
+                    {% endif %}
+
+                    <form method="post">
+                        <div class="mb-3">
+                            <label for="username" class="form-label">Username</label>
+                            <input type="text" class="form-control form-control-lg" id="username" name="username" placeholder="Enter your username" required autofocus>
+                        </div>
+
+                        <div class="mb-4">
+                            <label for="password" class="form-label">Password</label>
+                            <input type="password" class="form-control form-control-lg" id="password" name="password" placeholder="Enter your password" required>
+                        </div>
+
+                        <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+
+                        <button type="submit" class="btn btn-primary btn-lg w-100 mb-3">Sign In</button>
+                    </form>
+
+                    <hr>
+
+                    <div class="bg-light p-3 rounded text-center">
+                        <p class="mb-2"><small class="text-muted">Demo Credentials:</small></p>
+                        <p class="mb-1"><code>alice / alice123</code></p>
+                    </div>
+                </div>
+            </div>
+            <p class="text-center text-muted mt-4" style="font-size: 0.9rem;">
+                OWASP Secure Demo Application
+            </p>
+        </div>
+    </div>
+{% endblock %}

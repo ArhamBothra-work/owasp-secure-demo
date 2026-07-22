@@ -1,0 +1,82 @@
+{% extends "base.html" %}
+
+{% block title %}Profile{% endblock %}
+
+{% block content %}
+    <h1 class="mb-4">👤 User Profile</h1>
+
+    <div class="row">
+        <div class="col-lg-6 mb-4">
+            <div class="card">
+                <div class="card-header">
+                    <h5>Profile Information</h5>
+                </div>
+                <div class="card-body">
+                    <div class="info-box">
+                        <div class="mb-3">
+                            <strong>User ID:</strong><br>
+                            <span style="font-size: 1.1rem; color: #0056b3;">{{ user["id"] }}</span>
+                        </div>
+                    </div>
+
+                    <div class="info-box">
+                        <div class="mb-3">
+                            <strong>Username:</strong><br>
+                            <span style="font-size: 1.1rem; color: #0056b3;">{{ user["username"] }}</span>
+                        </div>
+                    </div>
+
+                    <div class="info-box">
+                        <div>
+                            <strong>Display Name:</strong><br>
+                            <span style="font-size: 1.1rem; color: #0056b3;">{{ user["full_name"] }}</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-lg-6 mb-4">
+            <div class="card">
+                <div class="card-header">
+                    <h5>Update Display Name</h5>
+                </div>
+                <div class="card-body">
+
+                    {% if error_message %}
+                        <div class="alert alert-danger alert-dismissible fade show" role="alert">
+                            <strong>⚠️ Error</strong><br>
+                            {{ error_message }}
+                            <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+                        </div>
+                    {% endif %}
+
+                    <form method="post" action="{{ url_for('profile') }}">
+                        <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+
+                        <div class="mb-3">
+                            <label for="full_name" class="form-label">New Display Name</label>
+                            <input
+                                type="text"
+                                class="form-control form-control-lg"
+                                id="full_name"
+                                name="full_name"
+                                value="{{ user["full_name"] }}"
+                                placeholder="Enter your display name"
+                                required
+                            >
+                            <small class="form-text text-muted">
+                                This is how other users will see your name.
+                            </small>
+                        </div>
+
+                        <button type="submit" class="btn btn-primary btn-lg w-100">
+                            Save Changes
+                        </button>
+                    </form>
+
+                </div>
+            </div>
+        </div>
+    </div>
+{% endblock %}

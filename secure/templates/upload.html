@@ -1,0 +1,105 @@
+{% extends "base.html" %}
+
+{% block title %}File Upload{% endblock %}
+
+{% block content %}
+    <h1 class="mb-4">📤 File Upload</h1>
+
+    {% if uploaded_filename %}
+        <div class="alert alert-success alert-dismissible fade show mb-4" role="alert">
+            <strong>✓ Upload Successful</strong><br>
+            Your file <code>{{ uploaded_filename }}</code> has been uploaded successfully.
+            <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+        </div>
+    {% endif %}
+
+    {% if error_message %}
+        <div class="alert alert-danger alert-dismissible fade show mb-4" role="alert">
+            <strong>⚠️ Upload Failed</strong><br>
+            {{ error_message }}
+            <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+        </div>
+    {% endif %}
+
+    <div class="row mb-4">
+        <div class="col-lg-6">
+            <div class="card">
+                <div class="card-header">
+                    <h5>Choose File to Upload</h5>
+                </div>
+                <div class="card-body">
+                    <p class="text-muted mb-4">
+                        Upload a supported file to the server.
+                    </p>
+
+                    <form method="post" enctype="multipart/form-data">
+
+                        <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+
+                        <div class="mb-4">
+                            <label for="file" class="form-label">Select File</label>
+                            <input
+                                type="file"
+                                class="form-control form-control-lg"
+                                id="file"
+                                name="file"
+                                required
+                            >
+                            <small class="form-text text-muted">
+                                Maximum file size: 2 MB.<br>
+                                Allowed file types:
+                                <strong>PNG, JPG, JPEG, PDF and TXT</strong>.
+                            </small>
+                        </div>
+
+                        <button type="submit" class="btn btn-primary btn-lg w-100">
+                            Upload File
+                        </button>
+                    </form>
+                </div>
+            </div>
+
+            <div class="info-box mt-4">
+                <strong>ℹ️ Secure Upload Policy:</strong><br>
+                Only approved file types are accepted. Uploaded filenames are
+                sanitized before storage to help protect the application.
+            </div>
+        </div>
+
+        <div class="col-lg-6">
+            <div class="card">
+                <div class="card-header" style="background-color: #d4edda;">
+                    <h5 style="color: #155724; margin-bottom: 0;">
+                        ✅ Secure File Upload Practices
+                    </h5>
+                </div>
+
+                <div class="card-body">
+
+                    <h6 style="color: #0056b3;">Validation</h6>
+                    <ul style="color:#333;font-size:.95rem;">
+                        <li>Validate file extensions.</li>
+                        <li>Sanitize filenames before saving.</li>
+                        <li>Enforce upload size limits.</li>
+                        <li>Reject unsupported file types.</li>
+                    </ul>
+
+                    <h6 style="color:#0056b3;margin-top:1rem;">Storage</h6>
+                    <ul style="color:#333;font-size:.95rem;">
+                        <li>Store uploaded files securely.</li>
+                        <li>Prevent directory traversal.</li>
+                        <li>Restrict access where appropriate.</li>
+                    </ul>
+
+                    <h6 style="color:#0056b3;margin-top:1rem;">Additional Security</h6>
+                    <ul style="color:#333;font-size:.95rem;">
+                        <li>Validate uploads on the server.</li>
+                        <li>Scan uploaded files when appropriate.</li>
+                        <li>Log upload activity.</li>
+                    </ul>
+
+                </div>
+            </div>
+        </div>
+    </div>
+{% endblock %}

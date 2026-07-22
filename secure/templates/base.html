@@ -1,0 +1,466 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>{% block title %}OWASP Demo{% endblock %}</title>
+    
+    <!-- Bootstrap 5 CDN -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    
+    <style>
+        :root {
+            --primary-blue: #0056b3;
+            --light-blue: #e7f1ff;
+            --dark-blue: #003d82;
+            --accent-blue: #0066cc;
+        }
+
+        body {
+            background-color: #f8f9fa;
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+
+        /* Navigation Bar */
+        .navbar {
+            background: linear-gradient(135deg, var(--primary-blue) 0%, var(--dark-blue) 100%);
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+            padding: 1rem 0;
+        }
+
+        .navbar-brand {
+            font-weight: 700;
+            font-size: 1.5rem;
+            color: white !important;
+            letter-spacing: -0.5px;
+        }
+
+        .navbar .nav-link {
+            color: rgba(255, 255, 255, 0.9) !important;
+            font-weight: 500;
+            margin-left: 0.5rem;
+            margin-right: 0.5rem;
+            transition: all 0.3s ease;
+            font-size: 0.95rem;
+        }
+
+        .navbar .nav-link:hover {
+            color: white !important;
+            background-color: rgba(255, 255, 255, 0.15);
+            border-radius: 4px;
+            padding: 0.5rem 0.75rem;
+        }
+
+        .navbar .nav-link.active {
+            color: white !important;
+            background-color: rgba(255, 255, 255, 0.25);
+            border-radius: 4px;
+            padding: 0.5rem 0.75rem;
+        }
+
+        /* Main Content Area */
+        main {
+            flex: 1;
+            padding: 2rem 0;
+        }
+
+        .container {
+            max-width: 1200px;
+        }
+
+        /* Cards */
+        .card {
+            border: none;
+            border-radius: 8px;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            margin-bottom: 1.5rem;
+        }
+
+        .card:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 16px rgba(0, 0, 0, 0.12);
+        }
+
+        .card-header {
+            background: linear-gradient(135deg, var(--light-blue) 0%, #f0f7ff 100%);
+            border-bottom: 2px solid var(--primary-blue);
+            border-radius: 8px 8px 0 0;
+            padding: 1.25rem;
+        }
+
+        .card-header h5 {
+            margin: 0;
+            color: var(--dark-blue);
+            font-weight: 600;
+        }
+
+        .card-body {
+            padding: 1.5rem;
+        }
+
+        /* Buttons */
+        .btn-primary {
+            background-color: var(--primary-blue);
+            border-color: var(--primary-blue);
+            font-weight: 500;
+            border-radius: 6px;
+            padding: 0.5rem 1.5rem;
+            transition: all 0.3s ease;
+        }
+
+        .btn-primary:hover {
+            background-color: var(--dark-blue);
+            border-color: var(--dark-blue);
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(0, 86, 179, 0.3);
+        }
+
+        .btn-outline-primary {
+            color: var(--primary-blue);
+            border-color: var(--primary-blue);
+            font-weight: 500;
+            border-radius: 6px;
+        }
+
+        .btn-outline-primary:hover {
+            background-color: var(--primary-blue);
+            border-color: var(--primary-blue);
+        }
+
+        /* Forms */
+        .form-control, .form-select {
+            border: 1px solid #ddd;
+            border-radius: 6px;
+            padding: 0.625rem 0.875rem;
+            transition: all 0.3s ease;
+        }
+
+        .form-control:focus, .form-select:focus {
+            border-color: var(--accent-blue);
+            box-shadow: 0 0 0 0.2rem rgba(0, 86, 179, 0.15);
+        }
+
+        .form-label {
+            font-weight: 500;
+            color: #333;
+            margin-bottom: 0.5rem;
+        }
+
+        /* Alerts */
+        .alert {
+            border: none;
+            border-radius: 8px;
+            border-left: 4px solid;
+        }
+
+        .alert-danger {
+            background-color: #fef5f5;
+            border-left-color: #dc3545;
+            color: #721c24;
+        }
+
+        .alert-success {
+            background-color: #f5fef5;
+            border-left-color: #28a745;
+            color: #155724;
+        }
+
+        .alert-info {
+            background-color: #f5fafb;
+            border-left-color: var(--primary-blue);
+            color: #003d82;
+        }
+
+        /* Tables */
+        .table {
+            font-size: 0.95rem;
+            border-collapse: collapse;
+        }
+
+        .table thead th {
+            background-color: var(--light-blue);
+            color: var(--dark-blue);
+            font-weight: 600;
+            border-bottom: 2px solid var(--primary-blue);
+            padding: 1rem;
+        }
+
+        .table tbody tr {
+            border-bottom: 1px solid #eee;
+            transition: background-color 0.2s ease;
+        }
+
+        .table tbody tr:hover {
+            background-color: #f8f9fa;
+        }
+
+        /* Typography */
+        h1, h2, h3 {
+            color: var(--dark-blue);
+            font-weight: 600;
+            margin-bottom: 1.5rem;
+        }
+
+        h1 {
+            font-size: 2rem;
+            margin-top: 0;
+        }
+
+        h2 {
+            font-size: 1.5rem;
+            margin-top: 2rem;
+        }
+
+        h3 {
+            font-size: 1.25rem;
+        }
+
+        /* Welcome Section */
+        .welcome-section {
+            background: linear-gradient(135deg, var(--primary-blue) 0%, var(--dark-blue) 100%);
+            color: white;
+            padding: 2rem;
+            border-radius: 8px;
+            margin-bottom: 2rem;
+            box-shadow: 0 4px 12px rgba(0, 86, 179, 0.15);
+        }
+
+        .welcome-section h2 {
+            color: white;
+            margin-top: 0;
+        }
+
+        /* Badge */
+        .badge {
+            padding: 0.5rem 1rem;
+            font-weight: 500;
+        }
+
+        /* Code blocks */
+        code {
+            background-color: #f5f5f5;
+            padding: 0.2rem 0.4rem;
+            border-radius: 3px;
+            color: #d63384;
+            font-size: 0.9em;
+        }
+
+        /* Footer spacing */
+        footer {
+            background-color: #f8f9fa;
+            border-top: 1px solid #e9ecef;
+            padding: 2rem 0;
+            margin-top: auto;
+            text-align: center;
+            color: #6c757d;
+            font-size: 0.9rem;
+        }
+
+        /* Textarea */
+        textarea.form-control {
+            resize: vertical;
+            min-height: 120px;
+        }
+
+        /* File input */
+        .form-control[type="file"] {
+            padding: 0.5rem 0.875rem;
+        }
+
+        /* Profile info box */
+        .info-box {
+            background-color: var(--light-blue);
+            border-left: 4px solid var(--primary-blue);
+            padding: 1rem;
+            border-radius: 4px;
+            margin-bottom: 1rem;
+        }
+
+        .info-box strong {
+            color: var(--dark-blue);
+        }
+
+        /* Links */
+        a {
+            color: var(--primary-blue);
+            text-decoration: none;
+            transition: color 0.2s ease;
+        }
+
+        a:hover {
+            color: var(--dark-blue);
+            text-decoration: underline;
+        }
+
+        /* Articles (for feedback) */
+        article {
+            background-color: white;
+            padding: 1.25rem;
+            border-left: 4px solid var(--light-blue);
+            border-radius: 4px;
+            margin-bottom: 1rem;
+            box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05);
+        }
+
+        article strong {
+            color: var(--dark-blue);
+        }
+
+        article small {
+            color: #6c757d;
+            font-size: 0.85rem;
+        }
+
+        /* Search results */
+        .search-results {
+            background-color: white;
+            border-radius: 8px;
+            padding: 1.5rem;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+        }
+
+        .search-results ul {
+            list-style: none;
+            padding: 0;
+        }
+
+        .search-results li {
+            padding: 0.75rem 0;
+            border-bottom: 1px solid #eee;
+            color: #333;
+        }
+
+        .search-results li:last-child {
+            border-bottom: none;
+        }
+
+        .search-results li:before {
+            content: "→ ";
+            color: var(--primary-blue);
+            font-weight: bold;
+            margin-right: 0.5rem;
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation Bar -->
+    <nav class="navbar navbar-expand-lg navbar-dark sticky-top">
+        <div class="container-fluid">
+            <a class="navbar-brand" href="{{ url_for('home') }}">
+                <span>🔐 Employee Portal</span>
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    {% if session.get('username') %}
+                        <li class="nav-item">
+                            <a class="nav-link" href="{{ url_for('dashboard') }}">Dashboard</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" href="{{ url_for('search') }}">Search</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" href="{{ url_for('feedback') }}">Feedback</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" href="{{ url_for('profile') }}">Profile</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" href="{{ url_for('upload') }}">Upload</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" href="{{ url_for('admin') }}">Admin</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" href="{{ url_for('logout') }}">Logout</a>
+                        </li>
+                    {% else %}
+                        <li class="nav-item">
+                            <a class="nav-link" href="{{ url_for('search') }}">Search</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" href="{{ url_for('login') }}">Login</a>
+                        </li>
+                    {% endif %}
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <main>
+        <div class="container">
+            {% block content %}{% endblock %}
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer>
+        <p>&copy; 2024 OWASP Vulnerable Web Application | Educational Purpose</p>
+    </footer>
+
+    <!-- Bootstrap 5 JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    
+    <!-- Educational XSS Interception -->
+    <script>
+        // Override alert() to demonstrate XSS without blocking page interaction
+        // This allows stored XSS to execute while preventing alert() popups
+        (function() {
+            let xssDetected = false;
+            const originalAlert = window.alert;
+            
+            window.alert = function(message) {
+                if (!xssDetected && message && message.includes('XSS')) {
+                    xssDetected = true;
+                    
+                    // Create and show the XSS detection banner
+                    const banner = document.createElement('div');
+                    banner.id = 'xss-demonstration-banner';
+                    banner.style.cssText = `
+                        position: fixed;
+                        top: 0;
+                        left: 0;
+                        right: 0;
+                        background: linear-gradient(135deg, #ff6b6b 0%, #ee5a6f 100%);
+                        color: white;
+                        padding: 1rem;
+                        text-align: center;
+                        z-index: 9999;
+                        box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+                        font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+                        font-size: 1.1rem;
+                        font-weight: 600;
+                    `;
+                    banner.innerHTML = `
+                        ⚠️ <strong>XSS VULNERABILITY DEMONSTRATED:</strong> Attacker-controlled JavaScript executed on this page.<br>
+                        <small style="font-weight: normal; font-size: 0.9rem;">
+                            This demonstrates how Stored XSS allows malicious scripts to run for every visitor.
+                        </small>
+                    `;
+                    
+                    // Insert at the top of the page
+                    document.body.insertBefore(banner, document.body.firstChild);
+                    
+                    // Adjust main content to account for banner
+                    document.documentElement.style.paddingTop = '80px';
+                    
+                    // Remove banner after 8 seconds but keep page usable
+                    setTimeout(function() {
+                        if (banner.parentNode) {
+                            banner.remove();
+                            document.documentElement.style.paddingTop = '0';
+                        }
+                    }, 8000);
+                }
+            };
+        })();
+    </script>
+</body>
+</html>

@@ -1,0 +1,76 @@
+{% extends "base.html" %}
+
+{% block title %}Search{% endblock %}
+
+{% block content %}
+    <h1 class="mb-4">🔍 Search Resources</h1>
+
+    <div class="row mb-4">
+        <div class="col-lg-8">
+            <div class="card">
+                <div class="card-body p-4">
+                    <form method="get" class="search-form">
+                        <div class="input-group input-group-lg">
+                            <input
+                                type="text"
+                                id="query"
+                                class="form-control"
+                                name="query"
+                                placeholder="Search learning resources..."
+                                value="{{ search_term }}"
+                            >
+                            <button class="btn btn-primary" type="submit">Search</button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    {% if search_term %}
+        <div class="row">
+            <div class="col-12">
+                <div class="search-results">
+                    <h2 class="mb-4">
+                        Results for:
+                        <span style="color: #0056b3;">{{ search_term }}</span>
+                    </h2>
+
+                    {% if results %}
+                        <ul>
+                            {% for result in results %}
+                                <li>{{ result }}</li>
+                            {% endfor %}
+                        </ul>
+                    {% else %}
+                        <div class="alert alert-info mb-0">
+                            <strong>ℹ️ No Results</strong><br>
+                            No matching resources were found. Try a different search term.
+                        </div>
+                    {% endif %}
+                </div>
+            </div>
+        </div>
+
+        <div class="row mt-4">
+            <div class="col-12">
+                <div class="alert alert-success">
+                    <strong>✅ Secure Implementation:</strong>
+                    User input is automatically escaped by Jinja, preventing
+                    reflected Cross-Site Scripting (XSS).
+                </div>
+            </div>
+        </div>
+
+    {% else %}
+        <div class="row">
+            <div class="col-12">
+                <div class="alert alert-info">
+                    <strong>💡 Educational Information:</strong>
+                    This secure implementation demonstrates safe rendering of
+                    user input using Jinja's automatic HTML escaping.
+                </div>
+            </div>
+        </div>
+    {% endif %}
+{% endblock %}

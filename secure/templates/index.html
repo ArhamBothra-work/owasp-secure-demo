@@ -1,0 +1,74 @@
+{% extends "base.html" %}
+
+{% block title %}Employee Portal{% endblock %}
+
+{% block content %}
+    <div class="row mb-4">
+        <div class="col-lg-8">
+            <div class="welcome-section">
+                <h1 class="mb-3">🏢 Welcome to Employee Portal</h1>
+                <p class="lead mb-0">
+                    A secure web application demonstrating common web security best practices.
+                </p>
+            </div>
+        </div>
+    </div>
+
+    <div class="row">
+        <div class="col-lg-6 mb-4">
+            <div class="card">
+                <div class="card-header">
+                    <h5>🔐 Getting Started</h5>
+                </div>
+                <div class="card-body">
+                    <p>Sign in using the demo credentials provided on the login page.</p>
+                    <p class="mb-3">
+                        <small class="text-muted">
+                            Example: <code>alice / alice123</code>
+                        </small>
+                    </p>
+                    <a href="{{ url_for('login') }}" class="btn btn-primary">Sign In Now</a>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-lg-6 mb-4">
+            <div class="card">
+                <div class="card-header">
+                    <h5>🛡️ Security Features</h5>
+                </div>
+                <div class="card-body">
+                    <p>This application demonstrates secure implementations of common web security controls, including:</p>
+                    <ul class="mb-0" style="color: #333;">
+                        <li>Parameterized SQL queries</li>
+                        <li>Password hashing with bcrypt</li>
+                        <li>Cross-Site Scripting (XSS) protection</li>
+                        <li>CSRF protection</li>
+                        <li>Secure file upload validation</li>
+                        <li>Access control and authorization</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="row">
+        <div class="col-12">
+            <div class="card">
+                <div class="card-header">
+                    <h5>ℹ️ About This Application</h5>
+                </div>
+                <div class="card-body">
+                    <p>
+                        This Employee Portal is built with Flask and SQLite and showcases secure development practices for modern web applications. It demonstrates how common web vulnerabilities can be mitigated using authentication, authorization, input validation, CSRF protection, secure file handling, and parameterized database queries.
+                    </p>
+                    <p class="mb-0">
+                        <small class="text-muted">
+                            This application is intended for educational purposes to demonstrate secure coding techniques.
+                        </small>
+                    </p>
+                </div>
+            </div>
+        </div>
+    </div>
+{% endblock %}

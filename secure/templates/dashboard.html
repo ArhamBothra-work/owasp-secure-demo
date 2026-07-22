@@ -1,0 +1,120 @@
+{% extends "base.html" %}
+
+{% block title %}Dashboard{% endblock %}
+
+{% block content %}
+    <div class="welcome-section">
+        <h1 class="mb-1">Welcome, {{ full_name }}! 👋</h1>
+        <p class="mb-0">You are successfully signed in to the Employee Portal.</p>
+    </div>
+
+    <div class="row">
+        <div class="col-lg-6 mb-4">
+            <div class="card">
+                <div class="card-header">
+                    <h5>📋 Dashboard Overview</h5>
+                </div>
+                <div class="card-body">
+                    <p>You have access to the following features:</p>
+                    <ul class="mb-0">
+                        <li><strong>Search</strong> - Find learning resources</li>
+                        <li><strong>Feedback</strong> - Share your feedback</li>
+                        <li><strong>Profile</strong> - Manage your account</li>
+                        <li><strong>Upload</strong> - Share files</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-lg-6 mb-4">
+            <div class="card">
+                <div class="card-header">
+                    <h5>🚀 Quick Actions</h5>
+                </div>
+                <div class="card-body">
+                    <div class="d-grid gap-2">
+                        <a href="{{ url_for('search') }}" class="btn btn-outline-primary">Search Resources</a>
+                        <a href="{{ url_for('feedback') }}" class="btn btn-outline-primary">View Feedback</a>
+                        <a href="{{ url_for('profile') }}" class="btn btn-outline-primary">Edit Profile</a>
+                        <a href="{{ url_for('upload') }}" class="btn btn-outline-primary">Upload File</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="row mb-4">
+        <div class="col-12">
+            <div class="card">
+                <div class="card-header" style="background-color: #d4edda;">
+                    <h5 class="mb-0" style="color: #155724;">
+                        ✅ Security Features
+                    </h5>
+                </div>
+
+                <div class="card-body">
+                    <p class="mb-3">
+                        This secure version of the Employee Portal demonstrates
+                        common web application security best practices.
+                    </p>
+
+                    <div class="row">
+
+                        <div class="col-md-6 mb-3">
+                            <div class="info-box">
+                                <h6 style="color:#0056b3;">🔐 Secure Authentication</h6>
+                                <p class="mb-0" style="font-size:.9rem;">
+                                    Passwords are securely hashed with bcrypt and
+                                    login uses parameterized SQL queries.
+                                </p>
+                            </div>
+                        </div>
+
+                        <div class="col-md-6 mb-3">
+                            <div class="info-box">
+                                <h6 style="color:#0056b3;">🛡️ XSS Protection</h6>
+                                <p class="mb-0" style="font-size:.9rem;">
+                                    User input is safely escaped before being
+                                    displayed in the browser.
+                                </p>
+                            </div>
+                        </div>
+
+                        <div class="col-md-6 mb-3">
+                            <div class="info-box">
+                                <h6 style="color:#0056b3;">👤 Access Control</h6>
+                                <p class="mb-0" style="font-size:.9rem;">
+                                    Authorization checks prevent unauthorized
+                                    access to protected resources.
+                                </p>
+                            </div>
+                        </div>
+
+                        <div class="col-md-6 mb-3">
+                            <div class="info-box">
+                                <h6 style="color:#0056b3;">📤 Secure File Uploads</h6>
+                                <p class="mb-0" style="font-size:.9rem;">
+                                    File uploads are validated, sanitized and
+                                    restricted to approved file types.
+                                </p>
+                            </div>
+                        </div>
+
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="row">
+        <div class="col-12">
+            <div class="info-box">
+                <strong>ℹ️ Security Notice:</strong>
+                This application demonstrates secure implementations of common
+                web application security controls, including authentication,
+                authorization, input validation, CSRF protection, secure file
+                uploads and protection against common OWASP Top 10 vulnerabilities.
+            </div>
+        </div>
+    </div>
+{% endblock %}

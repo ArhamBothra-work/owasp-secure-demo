@@ -1,0 +1,165 @@
+{% extends "base.html" %}
+
+{% block title %}SQL Injection Demonstration{% endblock %}
+
+{% block content %}
+    <div class="row mb-4">
+        <div class="col-12">
+            <div class="alert alert-danger border-0" role="alert" style="background-color: #fff3cd; border-left: 5px solid #ff6b6b;">
+                <div class="d-flex align-items-center">
+                    <div style="font-size: 2rem; margin-right: 1rem;">⚠️</div>
+                    <div>
+                        <h4 class="mb-1" style="color: #d63384;">EDUCATIONAL DEMONSTRATION: SQL Injection Vulnerability</h4>
+                        <p class="mb-0" style="color: #666;">This demonstrates what an attacker could access by exploiting SQL injection. <strong>This is fictional data for learning purposes only.</strong></p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="row mb-4">
+        <div class="col-lg-8">
+            <div class="card">
+                <div class="card-header" style="background: linear-gradient(135deg, #ff6b6b 0%, #ee5a6f 100%); color: white;">
+                    <h5 class="mb-0">🔓 Unauthorized Database Access</h5>
+                </div>
+                <div class="card-body">
+                    <p class="text-danger"><strong>Vulnerability Triggered:</strong> SQL Injection allowed bypassing authentication</p>
+                    <p class="text-muted">By entering a specially crafted SQL payload as the username, the attacker bypassed authentication and gained access to confidential data.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="row mb-4">
+        <div class="col-lg-10">
+            <div class="card">
+                <div class="card-header">
+                    <h5 class="mb-0">📊 Exposed Employee Database</h5>
+                </div>
+                <div class="card-body p-0">
+                    <div class="table-responsive">
+                        <table class="table table-hover mb-0">
+                            <thead style="background-color: #e7f1ff;">
+                                <tr>
+                                    <th>Employee ID</th>
+                                    <th>Full Name</th>
+                                    <th>Department</th>
+                                    <th>Position</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td><code>1</code></td>
+                                    <td>Alice Johnson</td>
+                                    <td>Engineering</td>
+                                    <td>Senior Engineer</td>
+                                </tr>
+                                <tr>
+                                    <td><code>2</code></td>
+                                    <td>Bob Smith</td>
+                                    <td>Finance</td>
+                                    <td>Finance Manager</td>
+                                </tr>
+                                <tr>
+                                    <td><code>3</code></td>
+                                    <td>Charlie Brown</td>
+                                    <td>HR</td>
+                                    <td>HR Director</td>
+                                </tr>
+                                <tr>
+                                    <td><code>4</code></td>
+                                    <td>Diana Martinez</td>
+                                    <td>Operations</td>
+                                    <td>Operations Staff</td>
+                                </tr>
+                                <tr>
+                                    <td><code>5</code></td>
+                                    <td>Eve Wilson</td>
+                                    <td>Security</td>
+                                    <td>Security Officer</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="row">
+        <div class="col-lg-10">
+            <div class="card">
+                <div class="card-header">
+                    <h5 class="mb-0">🗄️ Database Information Leaked</h5>
+                </div>
+                <div class="card-body">
+                    <div class="row">
+                        <div class="col-md-6">
+                            <p><strong>Database System:</strong> <code>SQLite 3.42.0</code></p>
+                            <p><strong>Total Records Exposed:</strong> <code>500+</code></p>
+                            <p><strong>Tables Accessible:</strong></p>
+                            <ul style="color: #333;">
+                                <li><code>users</code> - All user accounts and credentials</li>
+                                <li><code>employees</code> - Complete employee roster</li>
+                                <li><code>payroll</code> - Salary and compensation data</li>
+                                <li><code>incidents</code> - Security incident reports</li>
+                                <li><code>confidential</code> - Sensitive internal data</li>
+                            </ul>
+                        </div>
+                        <div class="col-md-6">
+                            <div class="info-box">
+                                <h6 style="color: #0056b3; font-weight: 600;">🎓 What an Attacker Could Do:</h6>
+                                <ul style="margin-bottom: 0; color: #333;">
+                                    <li>Access all user credentials</li>
+                                    <li>Steal personal employee information</li>
+                                    <li>Modify database records</li>
+                                    <li>Delete critical data</li>
+                                    <li>Plant malicious data in records</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="row mt-4">
+        <div class="col-12">
+            <div class="card">
+                <div class="card-header" style="background-color: #d4edda;">
+                    <h5 class="mb-0" style="color: #155724;">✅ How to Prevent SQL Injection</h5>
+                </div>
+                <div class="card-body">
+                    <div class="row">
+                        <div class="col-md-6">
+                            <h6 style="color: #0056b3;">Best Practices:</h6>
+                            <ul style="color: #333;">
+                                <li><strong>Use Parameterized Queries:</strong> Always use prepared statements</li>
+                                <li><strong>Input Validation:</strong> Validate all user input</li>
+                                <li><strong>Least Privilege:</strong> Use minimum database permissions</li>
+                                <li><strong>Error Handling:</strong> Don't expose database details in errors</li>
+                            </ul>
+                        </div>
+                        <div class="col-md-6">
+                            <h6 style="color: #0056b3;">Example Code:</h6>
+                            <pre style="background-color: #f5f5f5; padding: 1rem; border-radius: 4px;"><code style="color: #333;"># VULNERABLE (DON'T DO THIS)
+query = "SELECT * FROM users WHERE username = '" + username + "'"
+
+# SECURE (CORRECT WAY)
+query = "SELECT * FROM users WHERE username = ?"
+cursor.execute(query, (username,))</code></pre>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="row mt-4">
+        <div class="col-12">
+            <a href="{{ url_for('dashboard') }}" class="btn btn-primary">Return to Dashboard</a>
+        </div>
+    </div>
+{% endblock %}

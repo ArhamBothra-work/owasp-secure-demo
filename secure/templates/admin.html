@@ -1,0 +1,159 @@
+{% extends "base.html" %}
+
+{% block title %}Admin{% endblock %}
+
+{% block content %}
+    <h1 class="mb-4">⚙️ Admin Control Panel</h1>
+
+    <div class="row mb-4">
+        <div class="col-lg-3">
+            <div class="card" style="background: linear-gradient(135deg, #0056b3 0%, #003d82 100%); color: white; border: none;">
+                <div class="card-body text-center">
+                    <h6 style="opacity: 0.9;">Total Employees</h6>
+                    <h3 style="margin: 0;">187</h3>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-lg-3">
+            <div class="card" style="background: linear-gradient(135deg, #28a745 0%, #1e7e34 100%); color: white; border: none;">
+                <div class="card-body text-center">
+                    <h6 style="opacity: 0.9;">Active Sessions</h6>
+                    <h3 style="margin: 0;">24</h3>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-lg-3">
+            <div class="card" style="background: linear-gradient(135deg, #dc3545 0%, #bb2d2d 100%); color: white; border: none;">
+                <div class="card-body text-center">
+                    <h6 style="opacity: 0.9;">Security Alerts</h6>
+                    <h3 style="margin: 0;">3</h3>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-lg-3">
+            <div class="card" style="background: linear-gradient(135deg, #fd7e14 0%, #e66a00 100%); color: white; border: none;">
+                <div class="card-body text-center">
+                    <h6 style="opacity: 0.9;">System Health</h6>
+                    <h3 style="margin: 0;">92%</h3>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="row mb-4">
+        <div class="col-lg-8">
+            <div class="card">
+                <div class="card-header" style="background-color: #e7f1ff;">
+                    <h5 class="mb-0">👥 Employee Directory (Sample)</h5>
+                </div>
+
+                <div class="card-body p-0">
+                    <div class="table-responsive">
+                        <table class="table table-hover mb-0">
+                            <thead style="background-color: #e7f1ff;">
+                                <tr>
+                                    <th>ID</th>
+                                    <th>Name</th>
+                                    <th>Department</th>
+                                    <th>Position</th>
+                                    <th>Status</th>
+                                </tr>
+                            </thead>
+
+                            <tbody>
+                                <tr>
+                                    <td><code>EMP001</code></td>
+                                    <td>Alice Johnson</td>
+                                    <td>Engineering</td>
+                                    <td>Senior Engineer</td>
+                                    <td><span class="badge bg-success">Active</span></td>
+                                </tr>
+
+                                <tr>
+                                    <td><code>EMP002</code></td>
+                                    <td>Bob Smith</td>
+                                    <td>Finance</td>
+                                    <td>Finance Manager</td>
+                                    <td><span class="badge bg-success">Active</span></td>
+                                </tr>
+
+                                <tr>
+                                    <td><code>EMP003</code></td>
+                                    <td>Charlie Brown</td>
+                                    <td>Human Resources</td>
+                                    <td>HR Director</td>
+                                    <td><span class="badge bg-success">Active</span></td>
+                                </tr>
+
+                                <tr>
+                                    <td><code>EMP004</code></td>
+                                    <td>Diana Martinez</td>
+                                    <td>Operations</td>
+                                    <td>Operations Manager</td>
+                                    <td><span class="badge bg-success">Active</span></td>
+                                </tr>
+
+                                <tr>
+                                    <td><code>EMP005</code></td>
+                                    <td>Eve Wilson</td>
+                                    <td>Security</td>
+                                    <td>Security Officer</td>
+                                    <td><span class="badge bg-warning">On Leave</span></td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-lg-4">
+            <div class="card">
+                <div class="card-header" style="background-color: #e7f1ff;">
+                    <h5 class="mb-0">⚙️ System Configuration</h5>
+                </div>
+
+                <div class="card-body">
+                    <p><strong>Application Version:</strong> <code>1.0.0-secure</code></p>
+                    <p><strong>Database:</strong> <code>SQLite 3.42.0</code></p>
+                    <p><strong>Python Runtime:</strong> <code>3.11</code></p>
+                    <p><strong>Debug Mode:</strong> <span class="text-success"><strong>Disabled</strong></span></p>
+                    <p><strong>Password Storage:</strong> <span class="text-success"><strong>bcrypt</strong></span></p>
+                    <p><strong>CSRF Protection:</strong> <span class="text-success"><strong>Enabled</strong></span></p>
+                    <p><strong>SQL Injection Protection:</strong> <span class="text-success"><strong>Parameterized Queries</strong></span></p>
+                    <p><strong>Access Control:</strong> <span class="text-success"><strong>Administrator Only</strong></span></p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="row">
+        <div class="col-12">
+            <div class="card" style="border-left: 5px solid #28a745;">
+                <div class="card-header" style="background-color: #d4edda;">
+                    <h5 class="mb-0" style="color: #155724;">
+                        ✅ Secure Administration
+                    </h5>
+                </div>
+
+                <div class="card-body">
+                    <p>
+                        This page is protected using server-side authorization.
+                        Only authenticated users with administrator privileges
+                        are permitted to access administrative functionality.
+                    </p>
+
+                    <p class="mb-0">
+                        The application also implements secure session handling,
+                        parameterized SQL queries, password hashing with bcrypt,
+                        CSRF protection, secure file uploads, and input validation.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+{% endblock %}
