@@ -1,0 +1,121 @@
+{% extends "base.html" %}
+
+{% block title %}Feedback{% endblock %}
+
+{% block content %}
+    <h1 class="mb-4">💬 Submit Feedback</h1>
+
+    {% if submitted %}
+        <div class="alert alert-success alert-dismissible fade show mb-4" role="alert">
+            <strong>✓ Success!</strong>
+            Your feedback has been saved successfully.
+            <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+        </div>
+    {% endif %}
+
+    {% if error_message %}
+        <div class="alert alert-danger alert-dismissible fade show mb-4" role="alert">
+            <strong>⚠️ Error</strong><br>
+            {{ error_message }}
+            <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+        </div>
+    {% endif %}
+
+    <div class="row mb-4">
+        <div class="col-lg-8">
+            <div class="card">
+                <div class="card-header">
+                    <h5>Share Your Feedback</h5>
+                </div>
+                <div class="card-body">
+                    <form method="post">
+                        <div class="mb-3">
+                            <label for="message" class="form-label">Your Feedback</label>
+                            <textarea id="message" class="form-control" name="message" rows="6" placeholder="Please share your thoughts and feedback..." required></textarea>
+                            <small class="form-text text-muted">Your feedback will be displayed below for all users to see.</small>
+                        </div>
+                        <button type="submit" class="btn btn-primary">Submit Feedback</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="row">
+        <div class="col-lg-10">
+            <h2 class="mb-4">📋 All Feedback</h2>
+
+            {% if feedback_items %}
+                {% set has_xss = False %}
+                {% for item in feedback_items %}
+                    {% if '<' in item["message"] %}
+                        {% set has_xss = True %}
+                    {% endif %}
+                {% endfor %}
+
+                {% if has_xss %}
+                    <div class="card mb-4" style="border: 3px solid #ff9800; background-color: #fff8f0;">
+                        <div class="card-body p-4" style="background: linear-gradient(135deg, #ff9800 0%, #f57c00 100%); color: white;">
+                            <h3 style="margin-bottom: 1rem;">⚠️ SECURITY INCIDENT DETECTED</h3>
+                            <p style="font-size: 1.05rem; margin-bottom: 1rem;">Stored XSS Vulnerability - Educational Demonstration</p>
+                            <p style="margin-bottom: 0;">This page contains malicious JavaScript that affects <strong>every visitor</strong>. This demonstrates the impact of Stored XSS vulnerabilities.</p>
+                        </div>
+                    </div>
+
+                    <div class="card mb-4" style="border-left: 5px solid #ff6b6b;">
+                        <div class="card-header" style="background-color: #fff5f5;">
+                            <h5 style="color: #d63384; margin-bottom: 0;">🎓 Stored XSS Vulnerability Details</h5>
+                        </div>
+                        <div class="card-body">
+                            <div class="row">
+                                <div class="col-md-6">
+                                    <h6 style="color: #d63384;">Impact of Stored XSS:</h6>
+                                    <ul style="color: #333;">
+                                        <li>Every user who visits this page is affected</li>
+                                        <li>Attacker can steal all user sessions</li>
+                                        <li>Malware can be injected and distributed</li>
+                                        <li>User credentials can be captured</li>
+                                        <li>Data can be exfiltrated from every visitor</li>
+                                        <li>The attack persists even after user logout</li>
+                                    </ul>
+                                </div>
+                                <div class="col-md-6">
+                                    <h6 style="color: #d63384;">How to Prevent Stored XSS:</h6>
+                                    <ul style="color: #333;">
+                                        <li><strong>HTML Escape All Output:</strong> Convert &lt; &gt; &amp; " '</li>
+                                        <li><strong>Content Security Policy:</strong> Restrict script execution</li>
+                                        <li><strong>Input Validation:</strong> Reject HTML/JavaScript</li>
+                                        <li><strong>Template Auto-Escaping:</strong> Enable by default</li>
+                                        <li><strong>Security Headers:</strong> X-Content-Type-Options, etc.</li>
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                {% endif %}
+
+                {% for item in feedback_items %}
+                    <article>
+                        <div class="d-flex justify-content-between align-items-start mb-2">
+                            <strong style="color: #0056b3; font-size: 1.05rem;">{{ item["full_name"] }}</strong>
+                            <small class="text-muted">{{ item["created_at"] }}</small>
+                        </div>
+                        {# INTENTIONALLY VULNERABLE FOR AN EDUCATIONAL OWASP DEMONSTRATION:
+                           This is Stored XSS because feedback is saved in SQLite and later
+                           rendered as executable HTML whenever someone views this page.
+                           Unlike Reflected XSS, which immediately returns a request value,
+                           Stored XSS persists the attacker-controlled value for later viewers.
+                           Harmless demonstration payload: <script>alert('Stored XSS')</script>
+                           The secure version will escape stored feedback before rendering. #}
+                        <p class="mb-3" style="line-height: 1.6;">{{ item["message"] | safe }}</p>
+                    </article>
+                {% endfor %}
+            {% else %}
+                <div class="alert alert-info">
+                    <strong>ℹ️ No Feedback Yet</strong><br>
+                    No feedback has been submitted yet. Be the first to share your thoughts!
+                </div>
+            {% endif %}
+        </div>
+    </div>
+{% endblock %}

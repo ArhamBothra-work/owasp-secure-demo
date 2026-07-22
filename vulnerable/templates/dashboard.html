@@ -1,0 +1,96 @@
+{% extends "base.html" %}
+
+{% block title %}Dashboard{% endblock %}
+
+{% block content %}
+    <div class="welcome-section">
+        <h1 class="mb-1">Welcome, {{ full_name }}! 👋</h1>
+        <p class="mb-0">You are successfully signed in to the Employee Portal.</p>
+    </div>
+
+    <div class="row">
+        <div class="col-lg-6 mb-4">
+            <div class="card">
+                <div class="card-header">
+                    <h5>📋 Dashboard Overview</h5>
+                </div>
+                <div class="card-body">
+                    <p>You have access to the following features:</p>
+                    <ul class="mb-0">
+                        <li><strong>Search</strong> - Find learning resources</li>
+                        <li><strong>Feedback</strong> - Share your feedback</li>
+                        <li><strong>Profile</strong> - Manage your account</li>
+                        <li><strong>Upload</strong> - Share files</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-lg-6 mb-4">
+            <div class="card">
+                <div class="card-header">
+                    <h5>🚀 Quick Actions</h5>
+                </div>
+                <div class="card-body">
+                    <div class="d-grid gap-2">
+                        <a href="{{ url_for('search') }}" class="btn btn-outline-primary">Search Resources</a>
+                        <a href="{{ url_for('feedback') }}" class="btn btn-outline-primary">View Feedback</a>
+                        <a href="{{ url_for('profile') }}" class="btn btn-outline-primary">Edit Profile</a>
+                        <a href="{{ url_for('upload') }}" class="btn btn-outline-primary">Upload File</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="row mb-4">
+        <div class="col-12">
+            <div class="card">
+                <div class="card-header" style="background-color: #e7f1ff;">
+                    <h5 class="mb-0">🎓 Vulnerability Demonstrations</h5>
+                </div>
+                <div class="card-body">
+                    <p class="text-muted mb-3">This educational application intentionally contains vulnerabilities. Use the links below to explore each vulnerability:</p>
+                    <div class="row">
+                        <div class="col-md-6 mb-3">
+                            <div class="info-box">
+                                <h6 style="color: #d63384; margin-bottom: 0.5rem;">🔓 SQL Injection</h6>
+                                <p style="margin-bottom: 0.5rem; font-size: 0.9rem;">Login page is vulnerable to SQL injection. Try using <code>' OR '1'='1</code> as username.</p>
+                                <a href="{{ url_for('login') }}" class="btn btn-sm btn-outline-primary">View Demonstration</a>
+                            </div>
+                        </div>
+                        <div class="col-md-6 mb-3">
+                            <div class="info-box">
+                                <h6 style="color: #d63384; margin-bottom: 0.5rem;">🔍 Reflected XSS</h6>
+                                <p style="margin-bottom: 0.5rem; font-size: 0.9rem;">Search page reflects user input without escaping. Try <code>&lt;script&gt;alert('XSS')&lt;/script&gt;</code>.</p>
+                                <a href="{{ url_for('search') }}" class="btn btn-sm btn-outline-primary">View Demonstration</a>
+                            </div>
+                        </div>
+                        <div class="col-md-6 mb-3">
+                            <div class="info-box">
+                                <h6 style="color: #d63384; margin-bottom: 0.5rem;">💾 Stored XSS</h6>
+                                <p style="margin-bottom: 0.5rem; font-size: 0.9rem;">Feedback page stores and renders HTML/JS without sanitization.</p>
+                                <a href="{{ url_for('feedback') }}" class="btn btn-sm btn-outline-primary">View Demonstration</a>
+                            </div>
+                        </div>
+                        <div class="col-md-6 mb-3">
+                            <div class="info-box">
+                                <h6 style="color: #d63384; margin-bottom: 0.5rem;">👥 IDOR</h6>
+                                <p style="margin-bottom: 0.5rem; font-size: 0.9rem;">Change ?id= parameter in URL to view other users' profiles without authorization.</p>
+                                <a href="{{ url_for('profile', id=2) }}" class="btn btn-sm btn-outline-primary">View Demonstration</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="row">
+        <div class="col-12">
+            <div class="info-box">
+                <strong>ℹ️ Educational Note:</strong> This vulnerable application intentionally contains security issues to demonstrate real-world vulnerabilities and how they can be exploited. All demonstrations use fictional data and are completely safe.
+            </div>
+        </div>
+    </div>
+{% endblock %}

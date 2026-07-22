@@ -1,0 +1,170 @@
+{% extends "base.html" %}
+
+{% block title %}Admin{% endblock %}
+
+{% block content %}
+    <div class="row mb-4">
+        <div class="col-12">
+            <div class="alert alert-warning border-0" role="alert" style="background-color: #fff3cd; border-left: 5px solid #ff9800;">
+                <div class="d-flex align-items-center">
+                    <div style="font-size: 2rem; margin-right: 1rem;">⚠️</div>
+                    <div>
+                        <h4 class="mb-1" style="color: #856404;">EDUCATIONAL DEMONSTRATION: Broken Access Control</h4>
+                        <p class="mb-0" style="color: #666;">Any authenticated user can access this admin panel. This demonstrates the impact of missing role-based authorization checks. <strong>All data below is fictional.</strong></p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <h1 class="mb-4">⚙️ Admin Control Panel</h1>
+
+    <div class="row mb-4">
+        <div class="col-lg-3">
+            <div class="card" style="background: linear-gradient(135deg, #0056b3 0%, #003d82 100%); color: white; border: none;">
+                <div class="card-body text-center">
+                    <h6 style="opacity: 0.9;">Total Employees</h6>
+                    <h3 style="margin: 0;">187</h3>
+                </div>
+            </div>
+        </div>
+        <div class="col-lg-3">
+            <div class="card" style="background: linear-gradient(135deg, #28a745 0%, #1e7e34 100%); color: white; border: none;">
+                <div class="card-body text-center">
+                    <h6 style="opacity: 0.9;">Active Sessions</h6>
+                    <h3 style="margin: 0;">24</h3>
+                </div>
+            </div>
+        </div>
+        <div class="col-lg-3">
+            <div class="card" style="background: linear-gradient(135deg, #dc3545 0%, #bb2d2d 100%); color: white; border: none;">
+                <div class="card-body text-center">
+                    <h6 style="opacity: 0.9;">Security Alerts</h6>
+                    <h3 style="margin: 0;">3</h3>
+                </div>
+            </div>
+        </div>
+        <div class="col-lg-3">
+            <div class="card" style="background: linear-gradient(135deg, #fd7e14 0%, #e66a00 100%); color: white; border: none;">
+                <div class="card-body text-center">
+                    <h6 style="opacity: 0.9;">System Health</h6>
+                    <h3 style="margin: 0;">92%</h3>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="row mb-4">
+        <div class="col-lg-8">
+            <div class="card">
+                <div class="card-header" style="background-color: #e7f1ff;">
+                    <h5 class="mb-0">👥 Employee Directory (Sample)</h5>
+                </div>
+                <div class="card-body p-0">
+                    <div class="table-responsive">
+                        <table class="table table-hover mb-0">
+                            <thead style="background-color: #e7f1ff;">
+                                <tr>
+                                    <th>ID</th>
+                                    <th>Name</th>
+                                    <th>Department</th>
+                                    <th>Position</th>
+                                    <th>Status</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td><code>EMP001</code></td>
+                                    <td>Alice Johnson</td>
+                                    <td>Engineering</td>
+                                    <td>Senior Engineer</td>
+                                    <td><span class="badge bg-success">Active</span></td>
+                                </tr>
+                                <tr>
+                                    <td><code>EMP002</code></td>
+                                    <td>Bob Smith</td>
+                                    <td>Finance</td>
+                                    <td>Finance Manager</td>
+                                    <td><span class="badge bg-success">Active</span></td>
+                                </tr>
+                                <tr>
+                                    <td><code>EMP003</code></td>
+                                    <td>Charlie Brown</td>
+                                    <td>Human Resources</td>
+                                    <td>HR Director</td>
+                                    <td><span class="badge bg-success">Active</span></td>
+                                </tr>
+                                <tr>
+                                    <td><code>EMP004</code></td>
+                                    <td>Diana Martinez</td>
+                                    <td>Operations</td>
+                                    <td>Operations Manager</td>
+                                    <td><span class="badge bg-success">Active</span></td>
+                                </tr>
+                                <tr>
+                                    <td><code>EMP005</code></td>
+                                    <td>Eve Wilson</td>
+                                    <td>Security</td>
+                                    <td>Security Officer</td>
+                                    <td><span class="badge bg-warning">On Leave</span></td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-lg-4">
+            <div class="card">
+                <div class="card-header" style="background-color: #e7f1ff;">
+                    <h5 class="mb-0">⚙️ System Configuration</h5>
+                </div>
+                <div class="card-body">
+                    <p><strong>Application Version:</strong> <code>1.0.0-vulnerable</code></p>
+                    <p><strong>Database:</strong> <code>SQLite 3.42.0</code></p>
+                    <p><strong>Python Runtime:</strong> <code>3.11</code></p>
+                    <p><strong>Debug Mode:</strong> <span style="color: #dc3545;"><strong>ENABLED</strong></span></p>
+                    <p><strong>Session Timeout:</strong> <code>Never</code></p>
+                    <p><strong>Password Hashing:</strong> <span style="color: #dc3545;"><strong>None (Plaintext)</strong></span></p>
+                    <p><strong>CSRF Protection:</strong> <span style="color: #dc3545;"><strong>Disabled</strong></span></p>
+                    <p><strong>SQL Injection Prevention:</strong> <span style="color: #dc3545;"><strong>No</strong></span></p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="row">
+        <div class="col-12">
+            <div class="card" style="border-left: 5px solid #28a745;">
+                <div class="card-header" style="background-color: #d4edda;">
+                    <h5 class="mb-0" style="color: #155724;">✅ About This Vulnerability</h5>
+                </div>
+                <div class="card-body">
+                    <p><strong>Vulnerability Type:</strong> Broken Access Control (CWE-639)</p>
+                    <p><strong>OWASP Top 10:</strong> A01:2021 – Broken Access Control</p>
+                    <p><strong>Issue:</strong> This admin panel should only be accessible to users with the "admin" role. Currently, any authenticated user can access it. The application never checks if the logged-in user has administrator privileges before displaying sensitive data.</p>
+                    <div class="info-box mt-3">
+                        <h6 style="color: #0056b3;">How to Fix:</h6>
+                        <pre style="background-color: #f5f5f5; padding: 1rem; border-radius: 4px;"><code style="color: #333;">from functools import wraps
+
+def admin_required(view):
+    @wraps(view)
+    def wrapped_view(*args, **kwargs):
+        user = get_current_user()
+        if not user or not user['is_admin']:
+            abort(403)
+        return view(*args, **kwargs)
+    return wrapped_view
+
+@app.route('/admin')
+@login_required
+@admin_required  # Add proper authorization check
+def admin():
+    return render_template('admin.html')</code></pre>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+{% endblock %}

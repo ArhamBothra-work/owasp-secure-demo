@@ -1,0 +1,118 @@
+{% extends "base.html" %}
+
+{% block title %}File Upload{% endblock %}
+
+{% block content %}
+    <h1 class="mb-4">📤 File Upload</h1>
+
+    {% if uploaded_filename %}
+        <div class="alert alert-info alert-dismissible fade show mb-4" role="alert">
+            <strong>ℹ️ Educational Simulation Notice:</strong><br>
+            Your file has been uploaded. This demonstrates how uploaded files could be exploited for phishing or malware distribution.
+            <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+        </div>
+
+        <div class="row mb-4">
+            <div class="col-lg-10">
+                <div class="card" style="border-left: 5px solid #ff9800;">
+                    <div class="card-body p-4" style="background: linear-gradient(135deg, #fff8f0 0%, #ffe8cc 100%);">
+                        <h5 style="color: #ff9800; margin-bottom: 1rem;">⚠️ Uploaded File - Phishing Demonstration</h5>
+                        <p><strong>Uploaded Filename:</strong> <code>{{ uploaded_filename }}</code></p>
+                        {% if 'html' in uploaded_filename.lower() %}
+                            <div class="info-box" style="border-left: 4px solid #ff9800; background-color: #fff8f0;">
+                                <h6 style="color: #ff9800; margin-bottom: 1rem;">🎓 Educational Scenario: Phishing Attack</h6>
+                                <p>An attacker has uploaded an HTML file that could be crafted to look like a legitimate login page. Here's how the attack could work:</p>
+                                <div style="background-color: #f5f5f5; padding: 1rem; border-radius: 4px; margin: 1rem 0;">
+                                    <p><strong>Step 1:</strong> Attacker uploads a file named <code>{{ uploaded_filename }}</code> containing a fake login form</p>
+                                    <p><strong>Step 2:</strong> Attacker sends a link to the uploaded file: <code>http://example.com/static/uploads/{{ uploaded_filename }}</code></p>
+                                    <p><strong>Step 3:</strong> Victims click the link, thinking it's from the company</p>
+                                    <p><strong>Step 4:</strong> Users enter their credentials into the fake login form</p>
+                                    <p><strong>Step 5:</strong> Attacker captures the credentials and gains unauthorized access</p>
+                                </div>
+                                <p><strong>Impact:</strong> The attacker now has legitimate user credentials and can access all company systems with that user's permissions.</p>
+                            </div>
+                        {% endif %}
+                    </div>
+                </div>
+            </div>
+        </div>
+    {% endif %}
+
+    {% if error_message %}
+        <div class="alert alert-danger alert-dismissible fade show mb-4" role="alert">
+            <strong>⚠️ Upload Failed</strong><br>
+            {{ error_message }}
+            <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+        </div>
+    {% endif %}
+
+    <div class="row mb-4">
+        <div class="col-lg-6">
+            <div class="card">
+                <div class="card-header">
+                    <h5>Choose File to Upload</h5>
+                </div>
+                <div class="card-body">
+                    <p class="text-muted mb-4">Select any file from your computer to upload to the server. <strong>This demonstrates unrestricted file upload vulnerability.</strong></p>
+                    
+                    <form method="post" enctype="multipart/form-data">
+                        <div class="mb-4">
+                            <label for="file" class="form-label">Select File</label>
+                            <input type="file" class="form-control form-control-lg" id="file" name="file" required>
+                            <small class="form-text text-muted">Maximum file size: 2 MB. Try uploading an HTML file to see the demonstration.</small>
+                        </div>
+                        <button type="submit" class="btn btn-primary btn-lg w-100">Upload File</button>
+                    </form>
+                </div>
+            </div>
+
+            <div class="info-box mt-4">
+                <strong>ℹ️ About This Vulnerability:</strong><br>
+                This application accepts any file type without validation. Real applications should validate file types, sanitize filenames, store uploads outside the web root, and implement antivirus scanning.
+            </div>
+        </div>
+
+        <div class="col-lg-6">
+            <div class="card">
+                <div class="card-header" style="background-color: #d4edda;">
+                    <h5 style="color: #155724; margin-bottom: 0;">✅ Best Practices for File Upload Security</h5>
+                </div>
+                <div class="card-body">
+                    <h6 style="color: #0056b3;">Validation & Sanitization:</h6>
+                    <ul style="color: #333; font-size: 0.95rem;">
+                        <li>Validate file type on both client and server</li>
+                        <li>Check MIME type against whitelist</li>
+                        <li>Use file extension validation (not sole method)</li>
+                        <li>Inspect file magic bytes, not just extension</li>
+                    </ul>
+
+                    <h6 style="color: #0056b3; margin-top: 1rem;">Storage & Execution:</h6>
+                    <ul style="color: #333; font-size: 0.95rem;">
+                        <li>Store uploads outside the web root</li>
+                        <li>Disable script execution in upload directory</li>
+                        <li>Generate random, sanitized filenames</li>
+                        <li>Implement proper access controls</li>
+                    </ul>
+
+                    <h6 style="color: #0056b3; margin-top: 1rem;">Security Scanning:</h6>
+                    <ul style="color: #333; font-size: 0.95rem;">
+                        <li>Run antivirus/malware scans</li>
+                        <li>Implement file integrity checks</li>
+                        <li>Log all file uploads for audit</li>
+                        <li>Set reasonable file size limits</li>
+                    </ul>
+
+                    <h6 style="color: #0056b3; margin-top: 1rem;">Example Code:</h6>
+                    <pre style="background-color: #f5f5f5; padding: 0.75rem; border-radius: 4px; font-size: 0.85rem;"><code style="color: #333;">ALLOWED_EXTENSIONS = {'pdf', 'txt', 'jpg'}
+
+if file.filename.rsplit('.', 1)[1].lower() not in ALLOWED_EXTENSIONS:
+    return 'Invalid file type'
+
+# Save with random name, not user-supplied
+random_name = secrets.token_hex(16) + '.pdf'
+file.save(os.path.join(UPLOAD_DIR, random_name))</code></pre>
+                </div>
+            </div>
+        </div>
+    </div>
+{% endblock %}

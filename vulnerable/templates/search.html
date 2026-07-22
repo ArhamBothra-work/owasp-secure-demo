@@ -1,0 +1,147 @@
+{% extends "base.html" %}
+
+{% block title %}Search{% endblock %}
+
+{% block content %}
+    <h1 class="mb-4">🔍 Search Resources</h1>
+
+    <div class="row mb-4">
+        <div class="col-lg-8">
+            <div class="card">
+                <div class="card-body p-4">
+                    <form method="get" class="search-form">
+                        <div class="input-group input-group-lg">
+                            {# INTENTIONALLY VULNERABLE: the query is also returned to this HTML
+                               attribute without escaping, as part of the Reflected XSS lesson. #}
+                            <input type="text" id="query" class="form-control" name="query" placeholder="Search learning resources..." value="{{ search_term | safe }}">
+                            <button class="btn btn-primary" type="submit">Search</button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    {% if search_term %}
+        {% if '<' in search_term %}
+            {# XSS payload detected - show educational demonstration WITH the vulnerable output #}
+            <div class="row mb-4">
+                <div class="col-12">
+                    <div class="card" style="border: 3px solid #ff6b6b; background-color: #fff5f5;">
+                        <div class="card-body p-4 text-center" style="background: linear-gradient(135deg, #ff6b6b 0%, #ee5a6f 100%); color: white;">
+                            <h2 style="font-size: 2.5rem; margin-bottom: 1rem;">⚠️ WEBSITE COMPROMISED</h2>
+                            <h3 style="margin-bottom: 1.5rem;">Educational XSS Demonstration</h3>
+                            <p style="font-size: 1.1rem; margin-bottom: 2rem;">This page has been defaced to demonstrate the impact of Reflected XSS vulnerabilities.</p>
+                        </div>
+                        <div class="card-body">
+                            <div class="row">
+                                <div class="col-md-6">
+                                    <h5 style="color: #ff6b6b; font-weight: 600;">🎓 Vulnerability Details</h5>
+                                    <p><strong>Attack Type:</strong> Reflected Cross-Site Scripting (XSS)</p>
+                                    <p><strong>Vector:</strong> Unescaped user input in search parameter</p>
+                                    <p><strong>Impact:</strong> Your page has been compromised</p>
+                                    <p><strong>Payload Used:</strong></p>
+                                    <div style="background-color: #f5f5f5; padding: 0.75rem; border-radius: 4px; margin-top: 0.5rem;">
+                                        <code style="color: #d63384; word-break: break-all;">{{ search_term | safe }}</code>
+                                    </div>
+                                </div>
+                                <div class="col-md-6">
+                                    <h5 style="color: #ff6b6b; font-weight: 600;">⚠️ Potential Impacts</h5>
+                                    <ul style="color: #333;">
+                                        <li><strong>Session Hijacking:</strong> Attacker steals your session cookies</li>
+                                        <li><strong>Credential Theft:</strong> Fake login forms capture passwords</li>
+                                        <li><strong>Malware Distribution:</strong> Malicious code injected into page</li>
+                                        <li><strong>Website Defacement:</strong> Page content completely altered</li>
+                                        <li><strong>Keylogging:</strong> Attacker captures all keyboard input</li>
+                                        <li><strong>Redirection:</strong> Users sent to phishing or malware sites</li>
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="row mb-4">
+                <div class="col-12">
+                    <div class="card" style="border-left: 5px solid #28a745;">
+                        <div class="card-header" style="background-color: #d4edda;">
+                            <h5 class="mb-0" style="color: #155724;">✅ How to Prevent Reflected XSS</h5>
+                        </div>
+                        <div class="card-body">
+                            <div class="row">
+                                <div class="col-md-6">
+                                    <h6 style="color: #0056b3;">Best Practices:</h6>
+                                    <ul style="color: #333;">
+                                        <li><strong>Output Encoding:</strong> Escape all user input in HTML context</li>
+                                        <li><strong>Input Validation:</strong> Validate and sanitize user input</li>
+                                        <li><strong>Content Security Policy:</strong> Restrict script execution</li>
+                                        <li><strong>HTTP Headers:</strong> Use X-XSS-Protection headers</li>
+                                    </ul>
+                                </div>
+                                <div class="col-md-6">
+                                    <h6 style="color: #0056b3;">Prevention Note:</h6>
+                                    <p style="color: #333;">Always escape user input in HTML output. In Jinja2, remove the <code>safe</code> filter to enable automatic escaping of dangerous characters.</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="row">
+                <div class="col-12">
+                    <div class="search-results">
+                        <h2 class="mb-4">Results for: <span style="color: #0056b3;">{{ search_term | safe }}</span></h2>
+                        
+                        <div class="alert alert-danger">
+                            <strong>⚠️ This demonstrates the vulnerability:</strong> The search payload above is rendered as unescaped HTML, which is the basis of this XSS attack.
+                        </div>
+                    </div>
+                </div>
+            </div>
+        {% else %}
+            <div class="row">
+                <div class="col-12">
+                    <div class="search-results">
+                        {# INTENTIONALLY VULNERABLE FOR AN EDUCATIONAL OWASP DEMONSTRATION:
+                           `safe` disables Jinja's normal escaping and reflects the query as HTML.
+                           This is Reflected XSS because request input can become executable markup.
+                           Harmless demonstration payload: <script>alert('Reflected XSS')</script>
+                           The secure version will remove `safe` and escape the user input. #}
+                        <h2 class="mb-4">Results for: <span style="color: #0056b3;">{{ search_term | safe }}</span></h2>
+
+                        {% if results %}
+                            <ul>
+                                {% for result in results %}
+                                    <li>{{ result }}</li>
+                                {% endfor %}
+                            </ul>
+                        {% else %}
+                            <div class="alert alert-info mb-0">
+                                <strong>ℹ️ No Results</strong><br>
+                                No matching resources were found. Try a different search term.
+                            </div>
+                        {% endif %}
+                    </div>
+                </div>
+            </div>
+
+            <div class="row mt-4">
+                <div class="col-12">
+                    <div class="alert alert-info">
+                        <strong>💡 Tip:</strong> Try searching for a payload like <code>&lt;script&gt;alert('XSS')&lt;/script&gt;</code> to see how Reflected XSS vulnerabilities work.
+                    </div>
+                </div>
+            </div>
+        {% endif %}
+    {% else %}
+        <div class="row">
+            <div class="col-12">
+                <div class="alert alert-info">
+                    <strong>💡 Educational Information:</strong> This page demonstrates Reflected XSS vulnerabilities. The search parameter is reflected back into the page without escaping, allowing malicious scripts to execute.
+                </div>
+            </div>
+        </div>
+    {% endif %}
+{% endblock %}

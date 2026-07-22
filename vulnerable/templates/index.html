@@ -1,0 +1,60 @@
+{% extends "base.html" %}
+
+{% block title %}OWASP Demo{% endblock %}
+
+{% block content %}
+    <div class="row mb-4">
+        <div class="col-lg-8">
+            <div class="welcome-section">
+                <h1 class="mb-3">🏢 Welcome to Employee Portal</h1>
+                <p class="lead mb-0">This application demonstrates OWASP security vulnerabilities for educational learning purposes.</p>
+            </div>
+        </div>
+    </div>
+
+    <div class="row">
+        <div class="col-lg-6 mb-4">
+            <div class="card">
+                <div class="card-header">
+                    <h5>🔐 Getting Started</h5>
+                </div>
+                <div class="card-body">
+                    <p>Start by signing in with the demo credentials provided on the login page.</p>
+                    <p class="mb-3"><small class="text-muted">Example: <code>alice / alice123</code></small></p>
+                    <a href="{{ url_for('login') }}" class="btn btn-primary">Sign In Now</a>
+                </div>
+            </div>
+        </div>
+        <div class="col-lg-6 mb-4">
+            <div class="card">
+                <div class="card-header">
+                    <h5>📚 Learn About Security</h5>
+                </div>
+                <div class="card-body">
+                    <p>Explore the application to understand different types of web vulnerabilities including:</p>
+                    <ul class="mb-0" style="color: #333;">
+                        <li>SQL Injection</li>
+                        <li>Cross-Site Scripting (XSS)</li>
+                        <li>CSRF Attacks</li>
+                        <li>File Upload Vulnerabilities</li>
+                        <li>Access Control Issues</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="row">
+        <div class="col-12">
+            <div class="card">
+                <div class="card-header">
+                    <h5>ℹ️ About This Application</h5>
+                </div>
+                <div class="card-body">
+                    <p>This is a intentionally vulnerable web application built with Flask and SQLite for educational purposes. It demonstrates real-world security vulnerabilities that developers should understand and avoid in production applications.</p>
+                    <p class="mb-0"><small class="text-muted">Please use this application only in a controlled educational environment.</small></p>
+                </div>
+            </div>
+        </div>
+    </div>
+{% endblock %}
